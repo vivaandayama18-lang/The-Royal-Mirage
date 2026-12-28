@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajasthan Explorer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">Rajasthan Explorer</div>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#destinations" onclick="closeMenu()">Destinations</a>
+    <a href="#planner" onclick="closeMenu()">Plan Trip</a>
+    <a href="#settings" onclick="closeMenu()">Settings ⚙️</a>
+    <button class="nav-btn" onclick="document.querySelector('#planner').scrollIntoView()">Explore Now</button>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">WELCOME TO RAJASTHAN</div>
+    <h1>Discover the Royal Soul of Rajasthan</h1>
+    <p>Explore magnificent forts, golden deserts, colorful culture and unforgettable destinations. Your royal journey begins here.</p>
+    <button class="primary-btn" onclick="document.querySelector('#destinations').scrollIntoView()">Explore Rajasthan →</button>
+  </div>
+</section>
+
+<section class="section" id="destinations">
+  <div class="section-heading">
+    <h2>Explore Beautiful Rajasthan</h2>
+    <p>From royal palaces to peaceful lakes, discover your next destination.</p>
+  </div>
+
+  <div class="search-bar">
+    <input id="searchInput" placeholder="Search destinations..." oninput="renderPlaces()">
+    <button class="primary-btn" onclick="renderPlaces()">Search</button>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="All">All Places</button>
+    <button class="filter-btn" data-filter="Heritage">Heritage</button>
+    <button class="filter-btn" data-filter="Nature">Nature</button>
+    <button class="filter-btn" data-filter="Adventure">Adventure</button>
+    <button class="filter-btn" data-filter="Spiritual">Spiritual</button>
+    <button class="filter-btn" data-filter="Wildlife">Wildlife</button>
+  </div>
+
+  <div class="places-grid" id="placesGrid"></div>
+</section>
+
+<section class="banner">
+  <h2>Your Rajasthan Story Awaits</h2>
+  <p>Choose your interests and let us create your perfect journey.</p>
+  <button class="primary-btn" onclick="document.querySelector('#planner').scrollIntoView()">Create My Itinerary →</button>
+</section>
+
+<section class="section" id="planner">
+  <div class="section-heading">
+    <h2>Smart Itinerary Generator</h2>
+    <p>Build your own Rajasthan travel plan in seconds.</p>
+  </div>
+
+  <div class="planner">
+    <div class="form-grid">
+      <div class="field">
+        <label>Number of Days</label>
+        <input type="number" id="days" min="1" max="14" value="3">
+      </div>
+      <div class="field">
+        <label>Budget Per Person</label>
+        <select id="budget">
+          <option value="Budget">Budget (Under ₹5,000)</option>
+          <option value="Medium" selected>Medium (₹5,000–₹15,000)</option>
+          <option value="Luxury">Luxury (₹15,000+)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Starting Destination</label>
+        <select id="start">
+          <option>Jaipur</option>
+          <option>Udaipur</option>
+          <option>Jodhpur</option>
+          <option>Jaisalmer</option>
+          <option>Ajmer</option>
+          <option>Bikaner</option>
+          <option>Mount Abu</option>
+          <option>Kota</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Travel Pace</label>
+        <select id="pace">
+          <option value="Relaxed">Relaxed</option>
+          <option value="Balanced" selected>Balanced</option>
+          <option value="Packed">Packed</option>
+        </select>
+      </div>
+    </div>
+
+    <br>
+    <label><b>Choose Your Interests</b></label>
+    <div class="interests">
+      <button class="interest selected" data-interest="Heritage">🏰 Heritage</button>
+      <button class="interest" data-interest="Nature">🌿 Nature</button>
+      <button class="interest" data-interest="Adventure">🏜️ Adventure</button>
+      <button class="interest" data-interest="Spiritual">🛕 Spiritual</button>
+      <button class="interest" data-interest="Culture">🎭 Culture</button>
+      <button class="interest" data-interest="Wildlife">🐅 Wildlife</button>
+    </div>
+
+    <button class="primary-btn generate" onclick="generateItinerary()">✨ Generate My Itinerary</button>
+    <div id="itineraryOutput"></div>
+  </div>
+</section>
+
+<section class="section" id="settings">
+  <div class="section-heading">
+    <h2>Website Settings</h2>
+    <p>Customize your browsing experience.</p>
+  </div>
+  <div class="settings-box">
+    <div class="setting-row">
+      <div>
+        <b>Dark Mode</b>
+        <p>Switch between light and dark themes.</p>
+      </div>
+      <button class="toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false" onclick="toggleTheme()"></button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2>Rajasthan Explorer</h2>
+  <p>Discover Rajasthan. Experience Royalty. Create Memories.</p>
+  <p>Made with ❤️ for travel lovers.</p>
+  <p>© 2026 Rajasthan Explorer</p>
+</footer>
+
+<script src="script.js">
+
+</script>
+</body>
+</html>
